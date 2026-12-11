@@ -435,6 +435,9 @@
       <button class="tpl-btn active" data-tpl="magazine">감성 매거진형</button>
       <button class="tpl-btn" data-tpl="polaroid">폴라로이드형</button>
       <button class="tpl-btn" data-tpl="midnight">다크 럭셔리형</button>
+      <button class="tpl-btn" data-tpl="editorial">에스테틱 저널형</button>
+      <button class="tpl-btn" data-tpl="vogue">보그 에디토리얼</button>
+      <button class="tpl-btn" data-tpl="redposter">레드 콜라주 포스터</button>
     </div>
 
     <div class="preview-wrap">
@@ -735,7 +738,7 @@ function renderToCanvas(canvas) {
     ctx.fillStyle = "#8B634B";
     ctx.font = "600 26px Pretendard, sans-serif";
     ctx.fillText("나 바꾸기 · 이구나", W/2, 1540);
-  } else {
+  } else if (state.tpl === "midnight") {
     ctx.fillStyle = "#1B1917";
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = "#D4AF85";
@@ -763,6 +766,278 @@ function renderToCanvas(canvas) {
     ctx.fillStyle = "#F5EFE6";
     ctx.font = "700 40px Hahmlet, Pretendard, serif";
     wrapText(ctx, affirm, W/2, 1320, W - 220, 56);
+  } else if (state.tpl === "editorial") {
+    // 4. 에스테틱 저널형 (3번 스타일)
+    ctx.fillStyle = "#EFE9DF";
+    ctx.fillRect(0, 0, W, H);
+    const P = 20, G = 4;
+    // Header row
+    drawImageCover(ctx, imgs[0], P, P, 270, 230, 0);
+    drawImageCover(ctx, imgs[3], W - P - 270, P, 270, 230, 0);
+    ctx.fillStyle = "#F8F5EF";
+    ctx.fillRect(P + 274, P, W - P*2 - 548, 230);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#2D2520";
+    ctx.font = "700 42px Hahmlet, Pretendard, serif";
+    ctx.fillText("VISION BOARD", W/2, 92);
+    ctx.fillStyle = "#8B634B";
+    ctx.font = "600 22px Hahmlet, Pretendard, serif";
+    ctx.fillText(title, W/2, 134);
+    ctx.fillStyle = "#6E6157";
+    ctx.font = "500 18px Pretendard, sans-serif";
+    wrapText(ctx, affirm, W/2, 178, 440, 26);
+
+    // Sticky notes
+    ctx.fillStyle = "#EAE0D0";
+    ctx.fillRect(245, 136, 86, 98);
+    ctx.fillRect(W - 331, 136, 86, 98);
+    ctx.fillStyle = "#2D2520";
+    ctx.font = "600 15px Pretendard, sans-serif";
+    ctx.fillText("자각", 288, 166); ctx.fillText("선택", 288, 190); ctx.fillText("실행", 288, 214);
+    ctx.fillText("오늘의", W - 288, 166); ctx.fillText("나를", W - 288, 190); ctx.fillText("사랑해", W - 288, 214);
+
+    // 3 columns
+    const y1 = 254, y2 = 1528;
+    const L1 = P, L2 = 364, M1 = 368, M2 = 712, R1 = 716, R2 = W - P;
+    // Left col
+    ctx.fillStyle = "#F8F5EF"; ctx.fillRect(L1, y1, 174, 340);
+    ctx.fillStyle = "#2D2520"; ctx.font = "700 22px Hahmlet, serif";
+    ctx.fillText("GOALS ♡", L1 + 87, y1 + 48);
+    ctx.textAlign = "left"; ctx.font = "500 15px Pretendard, sans-serif";
+    const areaList = state.areas.length ? state.areas : ["자기사랑", "풍요", "사랑", "건강"];
+    areaList.slice(0, 5).forEach((ar, i) => {
+      ctx.fillText("♡ " + ar, L1 + 18, y1 + 100 + i * 40);
+    });
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#DDD0BE"; ctx.fillRect(L1 + 178, y1, L2 - (L1 + 178), 140);
+    ctx.fillStyle = "#2D2520"; ctx.font = "600 16px Hahmlet, serif";
+    ctx.fillText("스스로 설계한", L1 + 261, y1 + 60); ctx.fillText("삶을 산다 ♡", L1 + 261, y1 + 88);
+    drawImageCover(ctx, imgs[1], L1 + 178, y1 + 144, L2 - (L1 + 178), 196, 0);
+
+    ctx.fillStyle = "#DDD0BE"; ctx.fillRect(L1, y1 + 344, 150, 340);
+    ctx.fillStyle = "#2D2520"; ctx.font = "600 18px Hahmlet, serif";
+    ctx.fillText("성장은", L1 + 75, y1 + 485); ctx.fillText("언제나", L1 + 75, y1 + 515); ctx.fillText("아름답다 ♡", L1 + 75, y1 + 545);
+    drawImageCover(ctx, imgs[2], L1 + 154, y1 + 344, L2 - (L1 + 154), 340, 0);
+
+    ctx.fillStyle = "#E5DACB"; ctx.fillRect(L1, y1 + 688, 165, y2 - (y1 + 688));
+    ctx.fillStyle = "#F8F5EF"; ctx.fillRect(L1 + 14, y1 + 720, 137, y2 - (y1 + 752));
+    ctx.fillStyle = "#2D2520"; ctx.font = "600 18px Hahmlet, serif";
+    ctx.fillText("조용히", L1 + 82, y1 + 830); ctx.fillText("나아가고", L1 + 82, y1 + 862); ctx.fillText("이뤄낸다 ♡", L1 + 82, y1 + 894);
+    drawImageCover(ctx, imgs[0], L1 + 169, y1 + 688, L2 - (L1 + 169), y2 - (y1 + 688), 0);
+
+    // Mid col
+    ctx.fillStyle = "#F8F5EF"; ctx.fillRect(M1, y1, M2 - M1, 320);
+    ctx.fillStyle = "#B8925A"; ctx.fillRect((M1+M2)/2 - 16, y1, 32, 18);
+    ctx.fillStyle = "#2D2520"; ctx.font = "700 22px Hahmlet, serif";
+    ctx.fillText("CONFIDENCE", (M1+M2)/2, y1 + 82);
+    ctx.fillText("CONSISTENCY", (M1+M2)/2, y1 + 116);
+    ctx.fillStyle = "#8B634B"; ctx.font = "500 17px Pretendard, sans-serif";
+    wrapText(ctx, affirm, (M1+M2)/2, y1 + 186, M2 - M1 - 48, 26);
+
+    ctx.fillStyle = "#E9DFD1"; ctx.fillRect(M1, y1 + 324, M2 - M1, 380);
+    ctx.fillStyle = "#F8F5EF"; ctx.fillRect(M1 + 18, y1 + 344, M2 - M1 - 36, 340);
+    ctx.fillStyle = "#DDD0BE"; ctx.fillRect((M1+M2)/2 - 80, y1 + 362, 160, 28);
+    ctx.fillStyle = "#2D2520"; ctx.font = "700 13px Pretendard, sans-serif";
+    ctx.fillText("DAILY REMINDERS", (M1+M2)/2, y1 + 382);
+    ctx.textAlign = "left"; ctx.font = "500 15px Pretendard, sans-serif";
+    ["♡ 나는 이미 충분하다", "♡ 내 감정을 안아준다", "♡ 내 속도로 빛난다", "♡ 좋은 일이 흐른다", "♡ 매일 나를 선택한다"].forEach((t, i) => {
+      ctx.fillText(t, M1 + 36, y1 + 432 + i * 44);
+    });
+    ctx.textAlign = "center";
+
+    drawImageCover(ctx, imgs[3], M1, y1 + 708, M2 - M1, y2 - (y1 + 708), 0);
+    ctx.fillStyle = "rgba(248,245,239,0.82)";
+    ctx.fillRect(M1 + 40, y1 + 738, M2 - M1 - 80, 96);
+    ctx.fillStyle = "#2D2520"; ctx.font = "700 22px Hahmlet, serif";
+    ctx.fillText("나는 매일 나를 선택한다 ♡", (M1+M2)/2, y1 + 796);
+
+    // Right col
+    drawImageCover(ctx, imgs[2], R1, y1, R2 - R1, 420, 0);
+    ctx.fillStyle = "rgba(248,245,239,0.9)"; ctx.fillRect(R1 + 14, y1 + 14, 150, 68);
+    ctx.fillStyle = "#2D2520"; ctx.font = "600 16px Hahmlet, serif";
+    ctx.fillText("물건보다", R1 + 89, y1 + 42); ctx.fillText("순간을 모은다", R1 + 89, y1 + 68);
+
+    ctx.fillStyle = "#DDD0BE"; ctx.fillRect(R1, y1 + 424, R2 - R1, 40);
+    ctx.fillStyle = "#2D2520"; ctx.font = "700 16px Hahmlet, serif";
+    ctx.fillText("HEALTH IS WEALTH", (R1+R2)/2, y1 + 450);
+
+    drawImageCover(ctx, imgs[3], R1, y1 + 468, (R2-R1)/2 - 2, 220, 0);
+    drawImageCover(ctx, imgs[0], R1 + (R2-R1)/2 + 2, y1 + 468, (R2-R1)/2 - 2, 220, 0);
+
+    ctx.fillStyle = "#DDD0BE"; ctx.fillRect(R1, y1 + 692, (R2-R1)/2 - 2, 190);
+    ctx.fillStyle = "#2D2520"; ctx.font = "700 20px Hahmlet, serif";
+    ctx.fillText("MIND", R1 + (R2-R1)/4, y1 + 754);
+    ctx.fillText("BODY", R1 + (R2-R1)/4, y1 + 788);
+    ctx.fillText("SOUL", R1 + (R2-R1)/4, y1 + 822);
+    drawImageCover(ctx, imgs[2], R1 + (R2-R1)/2 + 2, y1 + 692, (R2-R1)/2 - 2, 190, 0);
+
+    ctx.fillStyle = "#DDD0BE"; ctx.fillRect(R1, y1 + 886, R2 - R1, 40);
+    ctx.fillStyle = "#2D2520"; ctx.font = "700 16px Hahmlet, serif";
+    ctx.fillText("FINANCIAL FREEDOM", (R1+R2)/2, y1 + 912);
+    drawImageCover(ctx, imgs[1], R1, y1 + 930, R2 - R1, y2 - (y1 + 930), 0);
+
+    // Footer ribbon
+    ctx.fillStyle = "#DDD0BE"; ctx.fillRect(P, 1534, W - P*2, 66);
+    ctx.fillStyle = "#2D2520"; ctx.font = "700 20px Hahmlet, serif";
+    ctx.fillText("나는 꿈꾸고   ♡   계획하고   ♡   행동하고   ♡   이룬다", W/2, 1575);
+  } else if (state.tpl === "vogue") {
+    // 5. 보그 에디토리얼 (1번 스타일: 3x3 격자 중 좌상단 흰 여백 + 중앙 우측 2칸 흰 타이포 박스)
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, W, H);
+    const cw = W / 3, ch = H / 3;
+    // Row 1: [blank] [img0] [img1]
+    drawImageCover(ctx, imgs[0], cw, 0, cw, ch, 0);
+    drawImageCover(ctx, imgs[1], cw * 2, 0, cw, ch, 0);
+    // Row 2: [img2] [WHITE TEXT BOX spanning 2 cols]
+    drawImageCover(ctx, imgs[2], 0, ch, cw, ch, 0);
+    // Row 3: [img3] [img0] [img1]
+    drawImageCover(ctx, imgs[3], 0, ch * 2, cw, ch, 0);
+    drawImageCover(ctx, imgs[0], cw, ch * 2, cw, ch, 0);
+    drawImageCover(ctx, imgs[2], cw * 2, ch * 2, cw, ch, 0);
+
+    // Top-left subtle issue label
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#8C847C";
+    ctx.font = "600 18px Pretendard, sans-serif";
+    ctx.fillText("IGUNA · ISSUE 2027", 36, 56);
+
+    // Center-right White Box Typography
+    ctx.fillStyle = "#141414";
+    ctx.font = "800 66px Pretendard, sans-serif";
+    const words = title.split(" ");
+    if (words.length >= 2) {
+      ctx.fillText(words.slice(0, Math.ceil(words.length/2)).join(" "), cw + 34, ch + 106);
+      ctx.fillText(words.slice(Math.ceil(words.length/2)).join(" "), cw + 34, ch + 182);
+    } else {
+      ctx.fillText(title, cw + 34, ch + 116);
+    }
+
+    // Two-column editorial caption at bottom of white box
+    ctx.fillStyle = "#2C2520";
+    ctx.font = "500 18px Pretendard, sans-serif";
+    const capLeft = (state.areas.join(" · ") || "자기사랑 · 풍요") + "\n나 바꾸기 에디션";
+    ctx.fillText("FOCUS · " + (state.areas.slice(0, 3).join(" · ") || "자기사랑 · 풍요"), cw + 34, ch * 2 - 92);
+    ctx.fillText("IGUNA · VISION BOARD", cw + 34, ch * 2 - 60);
+
+    // Right sub-column for affirmation
+    const rx = cw * 2 + 22;
+    const wordsAf = affirm.split(" ");
+    let line = "", yy = ch * 2 - 92;
+    for (let i = 0; i < wordsAf.length; i++) {
+      const test = line + wordsAf[i] + " ";
+      if (ctx.measureText(test).width > cw - 48 && i > 0) {
+        ctx.fillText(line.trim(), rx, yy);
+        line = wordsAf[i] + " ";
+        yy += 28;
+      } else { line = test; }
+    }
+    ctx.fillText(line.trim(), rx, yy);
+  } else {
+    // 6. 레드 콜라주 포스터 (9번 스타일: 컬러풀 사진 + 찢어진 종이 + 레드·블랙 타이포)
+    ctx.fillStyle = "#EBE3D4";
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#EFE8DA";
+    ctx.fillRect(24, 24, W - 48, H - 48);
+
+    function drawTornRect(x, y, w, h, color, rot) {
+      ctx.save();
+      ctx.translate(x + w/2, y + h/2);
+      ctx.rotate(rot);
+      ctx.shadowColor = "rgba(20,16,12,0.18)";
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(-w/2, -h/2);
+      for (let i = 1; i <= 10; i++) ctx.lineTo(-w/2 + (w/10)*i, -h/2 + (i%2 ? 5 : -3));
+      for (let i = 1; i <= 10; i++) ctx.lineTo(w/2 + (i%2 ? -4 : 4), -h/2 + (h/10)*i);
+      for (let i = 1; i <= 10; i++) ctx.lineTo(w/2 - (w/10)*i, h/2 + (i%2 ? -5 : 3));
+      for (let i = 1; i <= 10; i++) ctx.lineTo(-w/2 + (i%2 ? 4 : -4), h/2 - (h/10)*i);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawTornPhoto(img, x, y, w, h, rot) {
+      ctx.save();
+      ctx.translate(x + w/2, y + h/2);
+      ctx.rotate(rot);
+      ctx.shadowColor = "rgba(20,16,12,0.2)";
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = "#F4EEE3";
+      ctx.fillRect(-w/2 - 4, -h/2 - 4, w + 8, h + 8);
+      ctx.shadowColor = "transparent";
+      drawImageCover(ctx, img, -w/2, -h/2, w, h, 2);
+      ctx.restore();
+    }
+
+    // Grid & Kraft patches
+    drawTornRect(520, 80, 220, 220, "#1A1918", -0.04);
+    drawTornRect(820, 340, 170, 320, "#F4EEE3", 0.03);
+    drawTornRect(490, 760, 340, 260, "#F4EEE3", -0.02);
+    drawTornRect(800, 250, 140, 220, "#C5A888", 0.12);
+    drawTornRect(670, 1310, 290, 230, "#C5A888", -0.03);
+    drawTornRect(90, 125, 190, 170, "#1A1918", -0.05);
+    drawTornRect(50, 640, 150, 180, "#1A1918", 0.04);
+    drawTornRect(360, 930, 360, 250, "#1A1918", -0.03);
+
+    // 4 Colorful Photos
+    drawTornPhoto(imgs[0], 525, 155, 390, 470, 0.05);
+    drawTornPhoto(imgs[2], 60, 790, 420, 400, -0.06);
+    drawTornPhoto(imgs[3], 845, 810, 165, 300, -0.03);
+    drawTornPhoto(imgs[1], 80, 1290, 220, 190, -0.07);
+
+    // Red tape & block
+    drawTornRect(555, 220, 265, 78, "#BD2921", -0.22);
+    drawTornRect(225, 1280, 215, 230, "#BD2921", 0.06);
+
+    // White crayon scribble
+    ctx.save();
+    ctx.strokeStyle = "#F8F4EC";
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(745, 310); ctx.lineTo(790, 290); ctx.lineTo(750, 332);
+    ctx.lineTo(815, 310); ctx.lineTo(765, 355); ctx.lineTo(835, 332);
+    ctx.stroke();
+    ctx.restore();
+
+    // Big Typography Blocks
+    ctx.textAlign = "center";
+    drawTornRect(140, 130, 410, 320, "#F4EEE3", -0.02);
+    ctx.fillStyle = "#1A1918"; ctx.font = "800 170px Pretendard, sans-serif";
+    ctx.fillText("BE", 345, 350);
+
+    drawTornRect(145, 575, 440, 195, "#BD2921", 0.03);
+    ctx.fillStyle = "#F4EEE3"; ctx.font = "800 110px Pretendard, sans-serif";
+    ctx.fillText("YOUR", 365, 712);
+
+    drawTornRect(565, 700, 280, 185, "#F4EEE3", -0.03);
+    ctx.fillStyle = "#1A1918"; ctx.font = "800 98px Pretendard, sans-serif";
+    ctx.fillText("OWN", 705, 826);
+
+    drawTornRect(370, 1085, 530, 220, "#1A1918", -0.04);
+    ctx.fillStyle = "#F4EEE3"; ctx.font = "800 116px Pretendard, sans-serif";
+    ctx.fillText("MUSE.", 635, 1235);
+
+    // Small Korean Quote Blocks
+    drawTornRect(65, 310, 145, 145, "#1A1918", -0.06);
+    ctx.fillStyle = "#F4EEE3"; ctx.font = "600 20px Hahmlet, serif";
+    ctx.fillText("자각", 138, 356); ctx.fillText("계획", 138, 388); ctx.fillText("실행", 138, 420);
+
+    drawTornRect(585, 565, 275, 140, "#F4EEE3", 0.06);
+    ctx.fillStyle = "#1A1918"; ctx.font = "600 19px Hahmlet, serif";
+    wrapText(ctx, affirm, 722, 622, 235, 28);
+
+    drawTornRect(685, 1345, 315, 155, "#F4EEE3", -0.02);
+    ctx.fillStyle = "#1A1918"; ctx.font = "600 20px Hahmlet, serif";
+    ctx.fillText(title, 842, 1408);
+    ctx.fillStyle = "#BD2921"; ctx.font = "700 17px Pretendard, sans-serif";
+    ctx.fillText("나 바꾸기 · 이구나", 842, 1456);
+
+    ctx.fillStyle = "#24211F"; ctx.font = "600 22px Hahmlet, serif";
+    ctx.fillText("2027 · 이구나", 890, 82);
   }
 }
 
